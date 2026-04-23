@@ -1,0 +1,467 @@
+/* Inter + Space Mono match the referenced UI; Space Grotesk stands in for LabilB (commercial). */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Match .sect-warm so hero purple + warm are the only tones behind the floating about card */
+    background: linear-gradient(180deg, #fffbeb 0%, #fffcf5 100%);
+    color: #1B1B1F;
+    /* Hero blobs, tilted cards, and chunky shadows extend past the viewport otherwise */
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.font-hand {
+    font-family: 'Caveat', cursive;
+}
+
+.font-mono {
+    font-family: 'Space Mono', ui-monospace, monospace;
+}
+
+@layer base {
+    :root {
+        --background: 39 100% 96%;
+        --foreground: 240 8% 12%;
+        --card: 0 0% 100%;
+        --card-foreground: 240 8% 12%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 8% 12%;
+        --primary: 226 71% 40%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 39 100% 96%;
+        --secondary-foreground: 240 8% 12%;
+        --muted: 30 30% 94%;
+        --muted-foreground: 240 4% 40%;
+        --accent: 226 71% 40%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 30 20% 86%;
+        --input: 30 20% 86%;
+        --ring: 226 71% 40%;
+        --radius: 1rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply text-foreground; }
+}
+
+/* Section pastel palette */
+.sect-cream    { background: #FFF1D6; }
+.sect-rose     { background: #FDE3E0; }
+.sect-mint     { background: #DFF1E6; }
+.sect-peach    { background: #FFE0C9; }
+.sect-sky      { background: #D9E6FF; }
+.sect-lemon    { background: #FFF3A8; }
+.sect-lilac    { background: #E7E1FB; }
+.sect-white    { background: #FFFBF3; }
+.sect-blue     { background: #1D4ED8; color: #fff; }
+
+/* Chunky "ink" text color */
+.text-ink      { color: #1B1B1F; }
+
+/* Ribbon / underline swipe */
+.underline-sweep {
+    background-image: linear-gradient(transparent 65%, #FFE27A 65%);
+    padding: 0 0.1em;
+}
+
+/* Tilted card utility — flatter on narrow screens so cards use width efficiently */
+.tilt-l { transform: rotate(-2.4deg); }
+.tilt-r { transform: rotate(2.4deg); }
+.tilt-ll { transform: rotate(-4deg); }
+.tilt-rr { transform: rotate(4deg); }
+@media (max-width: 639px) {
+    .tilt-l, .tilt-r, .tilt-ll, .tilt-rr {
+        transform: none;
+    }
+}
+
+/* Marquee - translate exactly half the track width (two identical groups) */
+@keyframes marquee-x {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee {
+    animation: marquee-x 50s linear infinite;
+}
+/* Tech stack: two identical <TechRow /> siblings → seamless -50% loop */
+.tech-marquee-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-x 42s linear infinite;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tilt-l, .tilt-r, .tilt-ll, .tilt-rr {
+        transform: none;
+    }
+    .animate-marquee,
+    .tech-marquee-track {
+        animation: none;
+    }
+    .hero-blob-a,
+    .hero-blob-c {
+        animation: none;
+    }
+    .hero-pop-1,
+    .hero-pop-2,
+    .hero-pop-3,
+    .hero-pop-4,
+    .hero-pop-5,
+    .hero-pop-6 {
+        animation: none;
+    }
+    .unboring-slab {
+        background: #1d4ed8;
+        animation: none;
+    }
+}
+
+/* Fade+slide */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up .55s ease-out both; }
+
+/* Wobble */
+@keyframes wobble {
+    0%,100% { transform: rotate(-2deg); }
+    50%     { transform: rotate(2deg); }
+}
+.hover-wobble:hover { animation: wobble .5s ease-in-out; }
+
+/* Big chunky button */
+.btn-chunky {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .5rem;
+    border-radius: 999px;
+    padding: .8rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.01em;
+    border: 2px solid #1B1B1F;
+    background: #1D4ED8;
+    color: #fff;
+    box-shadow: 4px 4px 0 0 #1B1B1F;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-chunky:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 #1B1B1F; }
+.btn-chunky:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #1B1B1F; }
+
+.btn-chunky-ghost {
+    background: #FFFBF3;
+    color: #1B1B1F;
+}
+
+.btn-chunky-lemon { background: #FFE27A; color: #1B1B1F; }
+
+/* Soft “air” pills - high-contrast CTAs on saturated backgrounds */
+.btn-pill-air {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.85rem 1.65rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    background: #fff;
+    color: #4338ca;
+    border: none;
+    box-shadow:
+        0 2px 4px -1px rgba(0, 0, 0, 0.12),
+        0 6px 18px -8px rgba(67, 56, 202, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-pill-air:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 4px 8px -2px rgba(0, 0, 0, 0.14),
+        0 12px 28px -10px rgba(67, 56, 202, 0.42);
+}
+.btn-pill-air:active { transform: translateY(0); }
+
+.btn-pill-air--compact {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.9375rem;
+}
+
+.btn-pill-air--indigo { color: #1d4ed8; }
+
+.btn-pill-air--ember {
+    color: #c2410c;
+    box-shadow:
+        0 2px 4px -1px rgba(0, 0, 0, 0.12),
+        0 6px 18px -8px rgba(194, 65, 12, 0.4);
+}
+.btn-pill-air--ember:hover {
+    box-shadow:
+        0 4px 8px -2px rgba(0, 0, 0, 0.14),
+        0 12px 28px -10px rgba(194, 65, 12, 0.38);
+}
+
+.btn-pill-outline-air {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.35rem;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-pill-outline-air:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-pill-outline-air--compact {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Violet fill - readable on light section backgrounds */
+.btn-pill-solid-violet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    background: #5e52f0;
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-pill-solid-violet:hover {
+    transform: translateY(-2px);
+    background: #4f46e5;
+}
+.btn-pill-solid-violet--sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-pill-solid-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    background: #1d4ed8;
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-pill-solid-brand:hover {
+    transform: translateY(-2px);
+    background: #1e40af;
+}
+
+/* Card "sticker" */
+@layer components {
+    .sticker {
+        border: 2px solid #1B1B1F;
+        border-radius: 1.25rem;
+        box-shadow: 5px 5px 0 0 #1B1B1F;
+        background: #fff;
+    }
+
+    .sticker-sm {
+        border: 2px solid #1B1B1F;
+        border-radius: 1rem;
+        box-shadow: 3px 3px 0 0 #1B1B1F;
+        background: #fff;
+    }
+
+    /* Elsewhere feature cards - pastel stickers, soft float + ink offset */
+    .elsewhere-sticker {
+        border: 2px solid #1b1b1f;
+        border-radius: 1.5rem;
+        box-shadow:
+            0 10px 28px -12px rgba(27, 27, 31, 0.22),
+            5px 7px 0 0 #1b1b1f;
+    }
+
+    .elsewhere-card-mint {
+        background-color: #e0f2f1;
+        background-image: radial-gradient(circle at 1px 1px, rgba(27, 27, 31, 0.06) 1px, transparent 0);
+        background-size: 14px 14px;
+    }
+}
+
+/* Dotted paper grid bg */
+.bg-dots {
+    background-image: radial-gradient(#1B1B1F1A 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* Rounded “stage” panel - soft gray + warm star grid (hero mockup shell) */
+.hero-stage-surface {
+    background-color: #e8e4f2;
+    background-image: radial-gradient(rgba(251, 146, 60, 0.28) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+}
+
+::selection { background: #1D4ED8; color: #fff; }
+
+html { scroll-behavior: smooth; }
+
+/* -- Thursday-inspired: energetic surfaces (pattern only, not their brand) -- */
+.hero-arena {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(165deg, #fff4df 0%, #fffcf5 32%, #f0e8ff 100%);
+}
+.hero-arena::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 70% 45% at 12% 18%, rgba(255, 226, 122, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 35% at 50% 95%, rgba(255, 224, 201, 0.45) 0%, transparent 55%);
+    pointer-events: none;
+}
+.hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(48px);
+    pointer-events: none;
+    will-change: transform;
+    opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-drift-a {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(18px, -14px) scale(1.05); }
+    }
+    @keyframes hero-drift-c {
+        0%, 100% { transform: translate(0, 0) scale(1.02); }
+        50% { transform: translate(10px, 12px) scale(0.98); }
+    }
+    .hero-blob-a { animation: hero-drift-a 9s ease-in-out infinite; }
+    .hero-blob-c { animation: hero-drift-c 7.5s ease-in-out 0.5s infinite; }
+}
+
+/* Staggered hero lines */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes pop-in {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-pop-1 { animation: pop-in 0.6s ease-out 0.05s both; }
+    .hero-pop-2 { animation: pop-in 0.65s ease-out 0.12s both; }
+    .hero-pop-3 { animation: pop-in 0.65s ease-out 0.2s both; }
+    .hero-pop-4 { animation: pop-in 0.6s ease-out 0.28s both; }
+    .hero-pop-5 { animation: pop-in 0.6s ease-out 0.36s both; }
+    .hero-pop-6 { animation: pop-in 0.6s ease-out 0.42s both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes unboring-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    .unboring-slab {
+        background: linear-gradient(
+            120deg,
+            #2d1f4e 0%,
+            #1d4ed8 28%,
+            #e11d48 55%,
+            #f59e0b 80%,
+            #2d1f4e 100%
+        );
+        background-size: 200% 200%;
+        animation: unboring-shift 14s ease-in-out infinite;
+    }
+}
+
+/* Vertical manifesto - opacity ramp */
+.manifesto-fade li:nth-child(1) { opacity: 0.38; }
+.manifesto-fade li:nth-child(2) { opacity: 0.5; }
+.manifesto-fade li:nth-child(3) { opacity: 0.62; }
+.manifesto-fade li:nth-child(4) { opacity: 0.8; }
+.manifesto-fade li:nth-child(5) { opacity: 1; }
+
+.sect-warm {
+    background: linear-gradient(180deg, #fffbeb 0%, #fffcf5 100%);
+}
+
+/* Orange parent card */
+.parent-org-card {
+    background: linear-gradient(145deg, #f97316 0%, #ea580c 45%, #c2410c 100%);
+}
+.parent-org-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.1) 48%, transparent 58%);
+    pointer-events: none;
+}
+
+/* Hero floaties - disabled with HeroFloaties(); restore when uncommenting PlayfulMarketing + CSS
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes floaty {
+        0%,
+        100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+        50% { transform: translate(4px, -6px) rotate(calc(var(--r, 0deg) + 2deg)); }
+    }
+    .hero-floaty { animation: floaty 6s ease-in-out infinite; }
+    .hero-floaty-a { --r: -8deg; animation-duration: 7s; }
+    .hero-floaty-c { --r: 4deg; animation-delay: 0.5s; }
+    .hero-floaty-d { --r: -4deg; animation-delay: 0.2s; animation-duration: 6.5s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-floaty {
+        animation: none;
+    }
+}
+*/

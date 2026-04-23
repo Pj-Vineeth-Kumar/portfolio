@@ -1,0 +1,5 @@
+# https://pjvineeth.vercel.app
+User-agent: *
+Allow: /
+
+Sitemap: https://pjvineeth.vercel.app/sitemap.xml

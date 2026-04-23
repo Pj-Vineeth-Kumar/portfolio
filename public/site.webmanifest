@@ -1,0 +1,16 @@
+{
+  "name": "Pj Vineeth Kumar — Portfolio",
+  "short_name": "Pj Vineeth",
+  "description": "Full stack developer portfolio — IIIT Dharwad, GlobalCodio, React & TypeScript.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#5E52F0",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
