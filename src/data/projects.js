@@ -73,7 +73,7 @@ export const PROJECT_SECTIONS = [
         id: "gc",
         title: "GlobalCodio AI",
         tag: "Web App",
-        href: "https://globalcodio.ai/",
+        href: "https://landing-trails.vercel.app/",
         image: "/globalcodio.png",
         topBg: devBg[0],
         desc: "Immigration, at the edge - marketing and product story for an AI-native case platform: agent-assisted document intake, form prep, compliance checks, and drafting support so attorneys stay in judgment while the stack handles the mechanical work.",

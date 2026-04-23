@@ -102,18 +102,23 @@ h1, h2, h3, h4, .font-display {
     from { transform: translate3d(0, 0, 0); }
     to   { transform: translate3d(-50%, 0, 0); }
 }
+/* Tech stack: three identical <TechRow /> → total width 3W; -33.333% = one W → endless seamless loop */
+@keyframes marquee-tech {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-33.333333%, 0, 0); }
+}
 .animate-marquee {
     animation: marquee-x 50s linear infinite;
 }
-/* Tech stack: two identical <TechRow /> siblings → seamless -50% loop */
 .tech-marquee-track {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
+    gap: 0;
     width: max-content;
     will-change: transform;
-    animation: marquee-x 42s linear infinite;
+    animation: marquee-tech 42s linear infinite;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }

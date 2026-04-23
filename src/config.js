@@ -25,8 +25,8 @@ export const SITE = {
     name: "GlobalCodio",
     body: "An AI-native immigration case management platform - workflows, forms, and compliance for modern practice. The same org also ships MediCodio for medical coding and RCM.",
     badges: ["Immigration", "Case management", "MediCodio", "RCM"],
-    href: "https://globalcodio.ai/",
-    cta: "globalcodio.ai",
+    href: "https://landing-trails.vercel.app/",
+    cta: "landing-trails.vercel.app",
     sibling: { label: "medicodio.ai", href: "https://medicodio.ai/" },
   },
   social: [
@@ -42,7 +42,7 @@ export const SITE = {
       blurb:
         "I work with GlobalCodio, the parent: an AI-native immigration case management platform-workflows, forms, and compliance for modern practice (from the team that built INSZoom). The same org ships MediCodio for Medical coding and RCM, where automation and compliance are first-class. I build and ship product across that stack.",
       links: [
-        { href: "https://globalcodio.ai/", label: "globalcodio.ai" },
+        { href: "https://landing-trails.vercel.app/", label: "landing-trails.vercel.app" },
         { href: "https://medicodio.ai/", label: "medicodio.ai" },
       ],
     },

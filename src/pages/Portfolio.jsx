@@ -394,7 +394,7 @@ const Projects = () => (
 );
 
 /* =================================================================
-   TECH - seamless two-track loop (identical halves → translateX -50%)
+   TECH - three identical rows, translate -33.333% (Array.from: no text-node flex gaps)
 ================================================================= */
 const techGap = "gap-10 sm:gap-12";
 
@@ -439,8 +439,9 @@ const TechStack = () => (
     <div className="mt-10">
       <div className="relative overflow-x-hidden py-2">
         <div className="tech-marquee-track w-max select-none">
-          <TechRow />
-          <TechRow />
+          {Array.from({ length: 3 }, (_, i) => (
+            <TechRow key={i} />
+          ))}
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-16 bg-gradient-to-r from-[#FFFBF3] to-transparent sm:w-24" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-[1] w-16 bg-gradient-to-l from-[#FFFBF3] to-transparent sm:w-24" />
